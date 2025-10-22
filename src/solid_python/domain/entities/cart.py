@@ -1,20 +1,20 @@
 from uuid import uuid4
 from typing import List, Optional
-from enum import Enum, auto
+from enum import StrEnum, auto
 
 from src.solid_python.domain.entities.product import Product
 
-class CartStatus(Enum):
-    ATIVO = auto()
-    FINALIZADO = auto()
-    EXPIRADO = auto()
+class CartStatus(StrEnum):
+    ACTIVE = auto()
+    FINALIZED = auto()
+    EXPIRED = auto()
 
 
 class Cart:
     def __init__(self, products: List[Product], cart_id: Optional[uuid4] = None):
         self._products = products
         self._cart_id = cart_id
-        self._status = CartStatus.ATIVO
+        self._status = CartStatus.ACTIVE
 
     def get_cart_id(self):
         if self._cart_id is None:
