@@ -1,22 +1,18 @@
 from src.solid_python.domain.entities.cart import Cart
 from src.solid_python.domain.outbound.repository_protocol import (
-    CreateRepository,
-    DeleteRepository,
-    GetRepository,
-    UpdateRepository,
+    CartRepositoryProtocol,
 )
 
 ARRAY_CARTS: list[Cart] = []
 
-class CartRepository(
-    GetRepository, UpdateRepository, DeleteRepository, CreateRepository
-):
+
+class CartRepository(CartRepositoryProtocol):
     def get(self, repo_id: str):
         for cart in ARRAY_CARTS:
             if cart.get_cart_id() == repo_id:
                 return cart
         return None
-    
+
     def delete(self, repo_id):
         for i, cart in enumerate(ARRAY_CARTS):
             if cart.get_cart_id() == repo_id:

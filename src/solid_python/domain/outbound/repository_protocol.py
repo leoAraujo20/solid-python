@@ -1,26 +1,40 @@
 from abc import ABC, abstractmethod
 
-class GetRepository(ABC):
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
+
+class GetRepository(ABC, Generic[T]):
     @abstractmethod
-    def get(self, repo_id: str):
+    def get(self, repo_id: str) -> T:
         pass
 
-class GetAllRepositories(ABC):
+class GetAllRepositories(ABC, Generic[T]):
     @abstractmethod
-    def get_all(self):
+    def get_all(self) -> list[T]:
         pass
 
-class UpdateRepository(ABC):
+class UpdateRepository(ABC, Generic[T]):
     @abstractmethod
-    def update(self, repo_id: str, data: dict):
+    def update(self, repo_id: str, data: T):
         pass
 
-class DeleteRepository(ABC):
+class DeleteRepository(ABC, Generic[T]):
     @abstractmethod
     def delete(self, repo_id: str):
         pass
 
-class CreateRepository(ABC):
+class CreateRepository(ABC, Generic[T]):
     @abstractmethod
-    def create(self, data: dict):
+    def create(self, data: T):
         pass
+
+
+class CartRepositoryProtocol(
+    ABC,
+    GetRepository,
+    UpdateRepository,
+    DeleteRepository,
+    CreateRepository,
+):
+    pass
